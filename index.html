@@ -264,11 +264,128 @@ body {
 
 .card-img {
   width: 100%;
-  height: 160px;
-  object-fit: cover;
+  height: 180px;
+  object-fit: contain;
   border-radius: 14px;
   margin-bottom: 14px;
   background: var(--mint);
+}
+
+/* قاب تصاویر و ویدیو — نمایش کامل بدون برش */
+.media-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid var(--mint-deep);
+  box-shadow: 0 6px 20px rgba(13,115,119,0.1);
+  background: #eef6f5;
+  margin-bottom: 14px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+.media-frame img,
+.media-frame video {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  display: block;
+}
+.media-frame.tall { min-height: 220px; }
+.media-frame.tall img,
+.media-frame.tall video { height: 220px; object-fit: contain; }
+.gallery-item {
+  border: 3px solid var(--mint-deep) !important;
+  background: #eef6f5 !important;
+}
+
+/* بنر تبلیغاتی اسلایدی */
+.promo-banner {
+  max-width: 1280px;
+  width: 92%;
+  margin: 20px auto 0;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  background: var(--mint);
+  min-height: 140px;
+}
+.promo-track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+  direction: ltr;
+}
+.promo-slide {
+  min-width: 100%;
+  height: 200px;
+  position: relative;
+  background: #0d7377;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.promo-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.promo-slide .promo-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 22px 14px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.65));
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+}
+.promo-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+.promo-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.45);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.promo-dots span.on { background: white; transform: scale(1.2); }
+.promo-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.85);
+  color: var(--primary);
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+}
+.promo-nav.prev { right: 12px; }
+.promo-nav.next { left: 12px; }
+@media (max-width: 560px) {
+  .promo-slide { height: 150px; }
+  .promo-banner { border-radius: 14px; }
+  .media-frame img, .media-frame video { height: 150px; }
+  .media-frame { min-height: 150px; }
 }
 
 .card h3 {
@@ -358,11 +475,12 @@ body {
 .gallery-item img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.5s ease;
+  background: #eef6f5;
 }
 
-.gallery-item:hover img { transform: scale(1.08); }
+.gallery-item:hover img { transform: scale(1.03); }
 
 .gallery-item::after {
   content: attr(data-caption);
@@ -803,6 +921,14 @@ tr:hover td { background: rgba(232,246,245,0.4); }
   </div>
 </section>
 
+<!-- ========== PROMO BANNER ========== -->
+<div class="promo-banner" id="promoBanner" style="display:none">
+  <div class="promo-track" id="promoTrack"></div>
+  <button class="promo-nav prev" onclick="promoMove(-1)" aria-label="قبلی">›</button>
+  <button class="promo-nav next" onclick="promoMove(1)" aria-label="بعدی">‹</button>
+  <div class="promo-dots" id="promoDots"></div>
+</div>
+
 <!-- ========== PUBLIC SITE ========== -->
 <main class="wrap" id="public">
   <nav class="nav">
@@ -819,22 +945,22 @@ tr:hover td { background: rgba(232,246,245,0.4); }
     <h2 class="section">خدمات کلینیک</h2>
     <div class="grid">
       <div class="card service-card">
-        <div class="symbol">◉</div>
+        <div class="symbol">🩺</div>
         <h3>ارزیابی اولیه</h3>
         <p class="muted">آشنایی کامل با وضعیت انرژی بدن و تدوین برنامه شخصی</p>
       </div>
       <div class="card service-card">
-        <div class="symbol">✧</div>
+        <div class="symbol">🌿</div>
         <h3>جلسات مراقبتی</h3>
         <p class="muted">جلسات آرامش‌بخش با تکنیک‌های تخصصی انرژی‌درمانی</p>
       </div>
       <div class="card service-card">
-        <div class="symbol">☯</div>
+        <div class="symbol">🧘</div>
         <h3>تعادل و آرامش</h3>
         <p class="muted">برنامه‌های فردی برای بازگرداندن تعادل جسم و ذهن</p>
       </div>
       <div class="card service-card">
-        <div class="symbol">♧</div>
+        <div class="symbol">💬</div>
         <h3>مشاوره تخصصی</h3>
         <p class="muted">گفت‌وگو و همراهی حرفه‌ای در مسیر بهبود و رشد</p>
       </div>
@@ -849,23 +975,23 @@ tr:hover td { background: rgba(232,246,245,0.4); }
     <h2 class="section">خدمات ما</h2>
     <div class="grid grid-2">
       <div class="card">
-        <img class="card-img" src="https://picsum.photos/seed/alma-eval/800/500" alt="ارزیابی" loading="lazy">
-        <h3>ارزیابی انرژی اولیه</h3>
+        <div class="media-frame tall"><img src="https://picsum.photos/seed/alma-eval/800/500" alt="ارزیابی" loading="lazy"></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span class="symbol" style="width:40px;height:40px;font-size:18px">🩺</span><h3 style="margin:0">ارزیابی انرژی اولیه</h3></div>
         <p class="muted">در جلسه اول، وضعیت کلی انرژی بدن بررسی شده و برنامه مراقبتی اختصاصی طراحی می‌شود. مدت جلسه حدود ۴۵ دقیقه است.</p>
       </div>
       <div class="card">
-        <img class="card-img" src="https://picsum.photos/seed/alma-care/800/500" alt="مراقبت" loading="lazy">
-        <h3>جلسات مراقبتی انرژی</h3>
+        <div class="media-frame tall"><img src="https://picsum.photos/seed/alma-care/800/500" alt="مراقبت" loading="lazy"></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span class="symbol" style="width:40px;height:40px;font-size:18px">🌿</span><h3 style="margin:0">جلسات مراقبتی انرژی</h3></div>
         <p class="muted">با استفاده از تکنیک‌های آرام‌سازی و تنظیم انرژی، به کاهش تنش و افزایش احساس سرزندگی کمک می‌کنیم.</p>
       </div>
       <div class="card">
-        <img class="card-img" src="https://picsum.photos/seed/alma-balance/800/500" alt="مدیتیشن" loading="lazy">
-        <h3>برنامه تعادل شخصی</h3>
+        <div class="media-frame tall"><img src="https://picsum.photos/seed/alma-balance/800/500" alt="مدیتیشن" loading="lazy"></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span class="symbol" style="width:40px;height:40px;font-size:18px">🧘</span><h3 style="margin:0">برنامه تعادل شخصی</h3></div>
         <p class="muted">برنامه چندجلسه‌ای شامل تمرینات تنفسی، مدیتیشن هدایت‌شده و پیگیری مستمر وضعیت شما.</p>
       </div>
       <div class="card">
-        <img class="card-img" src="https://picsum.photos/seed/alma-consult/800/500" alt="مشاوره" loading="lazy">
-        <h3>مشاوره و همراهی</h3>
+        <div class="media-frame tall"><img src="https://picsum.photos/seed/alma-consult/800/500" alt="مشاوره" loading="lazy"></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span class="symbol" style="width:40px;height:40px;font-size:18px">💬</span><h3 style="margin:0">مشاوره و همراهی</h3></div>
         <p class="muted">فضایی امن برای گفت‌وگو درباره چالش‌های روزمره و یافتن مسیر آرامش درونی.</p>
       </div>
     </div>
@@ -902,6 +1028,8 @@ tr:hover td { background: rgba(232,246,245,0.4); }
     </div>
     <h3 class="section">چگونه امتیاز بگیریم؟</h3>
     <div class="grid" id="loyaltyRules"></div>
+    <h3 class="section">🎁 جوایز باشگاه</h3>
+    <div class="grid" id="loyaltyPrizes"></div>
     <h3 class="section">رتبه‌بندی برترین‌ها</h3>
     <div class="card scroll" id="leaderboard"></div>
   </section>
@@ -918,8 +1046,11 @@ tr:hover td { background: rgba(232,246,245,0.4); }
       <button onclick="adminTab('users',this)"><span class="ico">👥</span> مراجعین</button>
       <button onclick="adminTab('finance',this)"><span class="ico">💰</span> گزارش مالی</button>
       <button onclick="adminTab('content',this)"><span class="ico">📝</span> محتوا</button>
+      <button onclick="adminTab('banners',this)"><span class="ico">🖼️</span> بنر تبلیغاتی</button>
       <button onclick="adminTab('messages',this)"><span class="ico">💬</span> پیام‌ها</button>
       <button onclick="adminTab('loyalty',this)"><span class="ico">🏆</span> باشگاه مشتریان</button>
+      <button onclick="adminTab('prizes',this)"><span class="ico">🎁</span> جوایز</button>
+      <button onclick="adminTab('referrals',this)"><span class="ico">🔗</span> دعوت دوستان</button>
       <button onclick="adminTab('lottery',this)"><span class="ico">🎲</span> قرعه‌کشی</button>
       <button onclick="adminTab('lotteryHist',this)"><span class="ico">📋</span> سوابق قرعه‌کشی</button>
       <button onclick="adminTab('settings',this)"><span class="ico">⚙️</span> تنظیمات</button>
@@ -1067,6 +1198,44 @@ tr:hover td { background: rgba(232,246,245,0.4); }
         <div class="card scroll" id="lotteryHistory"></div>
       </section>
 
+      <!-- BANNERS -->
+      <section id="banners" class="hide">
+        <h2 style="font-size:22px;font-weight:800;margin-bottom:16px">🖼️ بنر تبلیغاتی</h2>
+        <p class="muted" style="margin-bottom:14px">تصاویر آپلودشده به‌صورت اسلاید پشت‌سرهم در صفحه اصلی (دسکتاپ و موبایل) نمایش داده می‌شوند.</p>
+        <form class="card" onsubmit="addBanner(event)">
+          <div class="field"><label>عنوان / متن روی بنر (اختیاری)</label><input id="bTitle" placeholder="مثلاً: تخفیف ویژه پاییز"></div>
+          <div class="field"><label>تصویر بنر</label><input type="file" id="bFile" accept="image/*" required></div>
+          <button class="btn">افزودن به اسلایدر</button>
+        </form>
+        <div id="bannerAdminList" style="margin-top:16px"></div>
+      </section>
+
+      <!-- PRIZES -->
+      <section id="prizes" class="hide">
+        <h2 style="font-size:22px;font-weight:800;margin-bottom:16px">🎁 مدیریت جوایز</h2>
+        <p class="muted" style="margin-bottom:14px">لیست جوایز قابل استفاده در قرعه‌کشی و باشگاه مشتریان (علاوه بر تخفیف‌ها).</p>
+        <form class="card" onsubmit="addPrize(event)">
+          <div class="field"><label>عنوان جایزه</label><input id="prizeTitle" required placeholder="مثلاً: پک مراقبت رایگان"></div>
+          <div class="field"><label>توضیح کوتاه</label><input id="prizeDesc" placeholder="توضیح اختیاری"></div>
+          <button class="btn">افزودن جایزه</button>
+        </form>
+        <div id="prizeAdminList" style="margin-top:16px"></div>
+      </section>
+
+      <!-- REFERRALS -->
+      <section id="referrals" class="hide">
+        <h2 style="font-size:22px;font-weight:800;margin-bottom:16px">🔗 دعوت از دوستان</h2>
+        <div class="card" style="margin-bottom:16px">
+          <form onsubmit="saveReferralSettings(event)">
+            <div class="field"><label>امتیاز دعوت‌کننده (وقتی دوستش ثبت‌نام/رزرو کند)</label><input type="number" id="refPointsInviter" min="0" required></div>
+            <div class="field"><label>امتیاز دعوت‌شده (پاداش خوش‌آمد)</label><input type="number" id="refPointsInvitee" min="0" required></div>
+            <button class="btn">ذخیره امتیاز دعوت</button>
+          </form>
+        </div>
+        <h3 class="section">سوابق دعوت‌ها</h3>
+        <div class="card scroll" id="referralList"></div>
+      </section>
+
       <!-- SETTINGS -->
       <section id="settings" class="hide">
         <h2 style="font-size:22px;font-weight:800;margin-bottom:16px">تنظیمات رزرو و پرداخت</h2>
@@ -1089,13 +1258,21 @@ tr:hover td { background: rgba(232,246,245,0.4); }
 
 <script>
 /* ================= DATA & HELPERS ================= */
-const K = 'almaClinicPrototype_v5';
-const DEFAULT_LOYALTY = { article: 5, video: 3, booking: 10, fullPay: 30, attendance: 20 };
+const K = 'almaClinicPrototype_v6';
+const DEFAULT_LOYALTY = { article: 5, video: 3, booking: 10, fullPay: 30, attendance: 20, referral: 15, referralBonus: 5 };
 
 let db = JSON.parse(localStorage.getItem(K) || 'null') || {};
 db.users = db.users || [];
 db.appts = db.appts || [];
 db.messages = db.messages || [];
+db.banners = db.banners || [];
+db.prizes = db.prizes || [
+  { id: 1, title: 'جلسه رایگان', desc: 'یک جلسه مراقبتی رایگان' },
+  { id: 2, title: 'تخفیف ۲۰٪ خدمات', desc: '' },
+  { id: 3, title: 'تخفیف ۳۰٪ خدمات', desc: '' },
+  { id: 4, title: 'مشاوره رایگان', desc: '' }
+];
+db.referrals = db.referrals || []; // {inviterPhone, inviteePhone, inviteeName, date, points}
 db.contents = db.contents || [
   { type: 'article', title: 'چگونه برای جلسه آرامش آماده شویم؟', desc: 'چند پیشنهاد ساده و کاربردی پیش از مراجعه به کلینیک برای کسب بهترین نتیجه.', img: 'https://picsum.photos/seed/alma-art1/600/400' },
   { type: 'video', title: 'معرفی فضای کلینیک', desc: 'گشتی کوتاه در محیط آرام و دلنشین کلینیک آلما.', img: 'https://picsum.photos/seed/alma-vid1/600/400' },
@@ -1106,7 +1283,7 @@ db.contents = db.contents || [
   { type: 'image', title: 'گوشه مدیتیشن', desc: 'فضای آرام برای تمرینات فردی.', img: 'https://picsum.photos/seed/alma-gal3/600/400' }
 ];
 db.settings = db.settings || { deposit: 500000, total: 1500000, card: '6037-9970-1234-5678', owner: 'کلینیک آلما' };
-db.loyalty = db.loyalty || { ...DEFAULT_LOYALTY };
+db.loyalty = { ...DEFAULT_LOYALTY, ...(db.loyalty || {}) };
 db.points = db.points || {};
 db.viewLog = db.viewLog || {};
 db.lotteryHistory = db.lotteryHistory || [];
@@ -1233,8 +1410,46 @@ function addPoints(phone, reason, pts, uniqueKey) {
   return true;
 }
 
+function makeRefCode(phone) {
+  // کد کوتاه پایدار بر اساس موبایل
+  let h = 0;
+  for (let i = 0; i < phone.length; i++) h = ((h << 5) - h + phone.charCodeAt(i)) | 0;
+  return 'ALMA' + Math.abs(h).toString(36).toUpperCase().slice(0, 6);
+}
 function ensureUser(phone, name) {
-  if (!db.users.some(u => u.phone === phone)) db.users.push({ name, phone });
+  let u = db.users.find(x => x.phone === phone);
+  if (!u) {
+    u = { name, phone, refCode: makeRefCode(phone) };
+    db.users.push(u);
+  } else if (!u.refCode) {
+    u.refCode = makeRefCode(phone);
+  }
+  return u;
+}
+function getRefFromUrl() {
+  try {
+    const p = new URLSearchParams(location.search);
+    return p.get('ref') || '';
+  } catch (e) { return ''; }
+}
+function applyReferral(inviteePhone, inviteeName, refCode) {
+  if (!refCode) return;
+  const inviter = db.users.find(u => u.refCode === refCode);
+  if (!inviter || inviter.phone === inviteePhone) return;
+  if (db.referrals.some(r => r.inviteePhone === inviteePhone)) return; // یک‌بار
+  const ptsInv = db.loyalty.referral || 15;
+  const ptsBon = db.loyalty.referralBonus || 5;
+  addPoints(inviter.phone, 'دعوت دوست: ' + inviteeName, ptsInv, 'ref_inv_' + inviteePhone);
+  addPoints(inviteePhone, 'پاداش عضویت با لینک دعوت', ptsBon, 'ref_bon_' + inviteePhone);
+  db.referrals.unshift({
+    inviterPhone: inviter.phone,
+    inviterName: inviter.name,
+    inviteePhone,
+    inviteeName,
+    date: today(),
+    points: ptsInv
+  });
+  save();
 }
 
 function viewContent(idx) {
@@ -1257,12 +1472,13 @@ function viewContent(idx) {
 
 /* ================= BOOKING ================= */
 function booking() {
-  draft = {};
+  draft = { refCode: getRefFromUrl() };
   showModal(`
     <h2 style="margin-bottom:16px;font-size:20px">رزرو نوبت</h2>
     <form onsubmit="step2(event)">
       <div class="field"><label>نام و نام خانوادگی</label><input id="bn" required placeholder="مثال: سارا محمدی"></div>
       <div class="field"><label>شماره موبایل</label><input id="bp" pattern="09[0-9]{9}" placeholder="09123456789" required></div>
+      <div class="field"><label>کد دعوت (اختیاری)</label><input id="bref" placeholder="اگر با لینک دعوت آمده‌اید" value="${esc(draft.refCode || '')}"></div>
       <button class="btn" style="width:100%;margin-top:8px">ادامه ←</button>
     </form>`);
 }
@@ -1271,6 +1487,7 @@ function step2(e) {
   e.preventDefault();
   draft.name = bn.value;
   draft.phone = bp.value;
+  draft.refCode = (document.getElementById('bref') && bref.value) ? bref.value.trim() : (draft.refCode || '');
   const d = new Date();
   const [jy, jm, jd] = toJalali(d.getFullYear(), d.getMonth() + 1, d.getDate());
   const years = [jy, jy + 1];
@@ -1361,6 +1578,7 @@ function finish() {
       attended: false
     });
     addPoints(draft.phone, 'رزرو آنلاین نوبت', db.loyalty.booking, 'booking_' + Date.now());
+    if (draft.refCode) applyReferral(draft.phone, draft.name, draft.refCode);
     save();
     closeModal();
     toast('✅ درخواست رزرو ثبت شد و پس از بررسی فیش تأیید می‌شود.');
@@ -1396,7 +1614,7 @@ function logout() {
 }
 
 function adminTab(id, b) {
-  ['dash', 'visitors', 'appts', 'users', 'finance', 'content', 'messages', 'loyalty', 'lottery', 'lotteryHist', 'settings']
+  ['dash', 'visitors', 'appts', 'users', 'finance', 'content', 'banners', 'messages', 'loyalty', 'prizes', 'referrals', 'lottery', 'lotteryHist', 'settings']
     .forEach(x => document.getElementById(x).classList.toggle('hide', x !== id));
   document.querySelectorAll('.side button').forEach(x => x.classList.remove('active'));
   if (b) b.classList.add('active');
@@ -1404,6 +1622,9 @@ function adminTab(id, b) {
   if (id === 'loyalty') renderLoyaltyAdmin();
   if (id === 'lotteryHist') renderLotteryHistory();
   if (id === 'visitors') renderVisitors();
+  if (id === 'banners') renderBannerAdmin();
+  if (id === 'prizes') renderPrizeAdmin();
+  if (id === 'referrals') renderReferralsAdmin();
 }
 
 /* ================= TABLES & RENDER ================= */
@@ -1443,9 +1664,16 @@ function render() {
   );
 
   document.getElementById('adminContent').innerHTML = db.contents.map((c, i) =>
-    `<div class="card" style="margin-bottom:10px;padding:14px;display:flex;justify-content:space-between;align-items:center">
-      <div><b>${esc(c.title)}</b> <span class="badge">${c.type === 'video' ? 'ویدئو' : c.type === 'article' ? 'مقاله' : 'تصویر'}</span></div>
-      <button class="btn soft sm" onclick="delContent(${i})">حذف</button>
+    `<div class="card" style="margin-bottom:10px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div style="flex:1;min-width:160px">
+        <b>${esc(c.title)}</b>
+        <span class="badge">${c.type === 'video' ? 'ویدئو' : c.type === 'article' ? 'مقاله' : 'تصویر'}</span>
+        ${c.desc ? `<p class="muted" style="font-size:12px;margin-top:4px">${esc(c.desc)}</p>` : ''}
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn soft sm" onclick="editContent(${i})">ویرایش</button>
+        <button class="btn soft sm" onclick="delContent(${i})">حذف</button>
+      </div>
     </div>`
   ).join('') || '<p class="muted">محتوایی ثبت نشده.</p>';
 
@@ -1466,6 +1694,8 @@ function render() {
     owner.value = db.settings.owner;
   }
   renderLoyaltyRules();
+  fillLotteryPrizes();
+  renderPromoBanner();
 }
 
 function renderAppts(q = '') {
@@ -1631,10 +1861,63 @@ function addContent(e) {
 }
 
 function delContent(i) {
+  if (!confirm('این محتوا حذف شود؟')) return;
   db.contents.splice(i, 1);
   save();
   render();
   renderPublic();
+  toast('محتوا حذف شد');
+}
+function editContent(i) {
+  const c = db.contents[i];
+  if (!c) return;
+  showModal(`
+    <h2 style="margin-bottom:16px;font-size:20px">ویرایش محتوا</h2>
+    <form onsubmit="saveEditContent(event,${i})">
+      <div class="field"><label>عنوان</label><input id="etitle" required value="${esc(c.title)}"></div>
+      <div class="field">
+        <label>نوع محتوا</label>
+        <select id="etype">
+          <option value="article" ${c.type === 'article' ? 'selected' : ''}>مقاله</option>
+          <option value="video" ${c.type === 'video' ? 'selected' : ''}>ویدئو</option>
+          <option value="image" ${c.type === 'image' ? 'selected' : ''}>تصویر</option>
+        </select>
+      </div>
+      <div class="field"><label>توضیحات</label><textarea id="edesc">${esc(c.desc || '')}</textarea></div>
+      <div class="field"><label>آدرس تصویر (اختیاری — برای تغییر تصویر)</label><input id="eimg" placeholder="خالی بگذارید تا تصویر فعلی بماند" value=""></div>
+      <div class="field"><label>یا آپلود تصویر جدید</label><input type="file" id="efile" accept="image/*"></div>
+      <button class="btn" style="width:100%">ذخیره تغییرات</button>
+    </form>`);
+}
+function saveEditContent(e, i) {
+  e.preventDefault();
+  const c = db.contents[i];
+  if (!c) return;
+  c.title = etitle.value.trim();
+  c.type = etype.value;
+  c.desc = edesc.value.trim();
+  const url = eimg.value.trim();
+  if (url) { c.img = url; }
+  const f = efile.files[0];
+  if (f) {
+    const r = new FileReader();
+    r.onload = () => {
+      c.img = r.result;
+      if (c.type === 'image') c.data = r.result;
+      save();
+      closeModal();
+      render();
+      renderPublic();
+      toast('محتوا ویرایش شد');
+    };
+    r.readAsDataURL(f);
+    return;
+  }
+  save();
+  closeModal();
+  render();
+  renderPublic();
+  toast('محتوا ویرایش شد');
 }
 
 function renderPublic() {
@@ -1646,7 +1929,9 @@ function renderPublic() {
     );
     return `
       <div class="card content-card">
-        <img class="card-img" src="${img}" alt="${esc(c.title)}" loading="lazy">
+        <div class="media-frame">
+          <img src="${img}" alt="${esc(c.title)}" loading="lazy">
+        </div>
         <span class="content-badge">${c.type === 'video' ? '▶ ویدئو' : c.type === 'article' ? '📖 مقاله' : '🖼 تصویر'}</span>
         <h3>${esc(c.title)}</h3>
         <p class="muted" style="font-size:13px;margin-bottom:12px">${esc(c.desc || '')}</p>
@@ -1718,13 +2003,15 @@ function renderLoyaltyRules() {
     ['video', 'مشاهده هر کلیپ کوتاه', 'video'],
     ['booking', 'رزرو آنلاین نوبت', 'booking'],
     ['fullPay', 'پرداخت کامل هزینه جلسه', 'fullPay'],
-    ['attendance', 'مراجعه حضوری و ثبت انجام جلسه', 'attendance']
-  ].map(r => `<div class="field"><label>${r[1]}</label><input type="number" id="lr_${r[2]}" value="${db.loyalty[r[2]]}" min="0"></div>`).join('');
+    ['attendance', 'مراجعه حضوری و ثبت انجام جلسه', 'attendance'],
+    ['referral', 'امتیاز دعوت‌کننده (دعوت از دوستان)', 'referral'],
+    ['referralBonus', 'امتیاز پاداش دعوت‌شده', 'referralBonus']
+  ].map(r => `<div class="field"><label>${r[1]}</label><input type="number" id="lr_${r[2]}" value="${db.loyalty[r[2]] ?? DEFAULT_LOYALTY[r[2]]}" min="0"></div>`).join('');
 }
 
 function saveLoyaltyRules(e) {
   e.preventDefault();
-  ['article', 'video', 'booking', 'fullPay', 'attendance'].forEach(k => {
+  ['article', 'video', 'booking', 'fullPay', 'attendance', 'referral', 'referralBonus'].forEach(k => {
     db.loyalty[k] = +document.getElementById('lr_' + k).value || 0;
   });
   save();
@@ -1798,13 +2085,25 @@ function renderLoyaltyPublic() {
       ['▶', 'مشاهده هر کلیپ کوتاه', db.loyalty.video],
       ['📅', 'رزرو آنلاین نوبت', db.loyalty.booking],
       ['💳', 'پرداخت کامل هزینه جلسه', db.loyalty.fullPay],
-      ['🏥', 'مراجعه حضوری و ثبت انجام جلسه', db.loyalty.attendance]
+      ['🏥', 'مراجعه حضوری و ثبت انجام جلسه', db.loyalty.attendance],
+      ['🔗', 'دعوت از دوستان', db.loyalty.referral || 15]
     ].map(r => `
       <div class="card service-card">
         <div class="symbol">${r[0]}</div>
         <h3>${r[1]}</h3>
         <h2 style="color:var(--primary);margin-top:8px">+${fa(r[2])}</h2>
       </div>`).join('');
+  }
+  const prizesEl = document.getElementById('loyaltyPrizes');
+  if (prizesEl) {
+    prizesEl.innerHTML = (db.prizes && db.prizes.length)
+      ? db.prizes.map(p => `
+        <div class="card service-card">
+          <div class="symbol">🎁</div>
+          <h3>${esc(p.title)}</h3>
+          <p class="muted" style="font-size:13px;margin-top:6px">${esc(p.desc || 'قابل دریافت از طریق قرعه‌کشی و باشگاه')}</p>
+        </div>`).join('')
+      : '<p class="muted">هنوز جایزه‌ای تعریف نشده است.</p>';
   }
   renderLeaderboard();
 }
@@ -1820,18 +2119,28 @@ function loyaltyPanel() {
 function lpLogin() {
   let phone = document.getElementById('lpPhone').value;
   if (!/^09[0-9]{9}$/.test(phone)) { toast('شماره نامعتبر'); return; }
-  let u = db.users.find(x => x.phone === phone);
+  let u = ensureUser(phone, (db.users.find(x => x.phone === phone) || {}).name || '');
+  u = db.users.find(x => x.phone === phone);
   if (!u) { toast('شماره‌ای با این موبایل یافت نشد. ابتدا رزرو کنید.'); return; }
+  if (!u.refCode) { u.refCode = makeRefCode(phone); save(); }
   let list = db.points[phone] || [];
   let pts = getUserPoints(phone);
   let all = db.users.map(x => ({ phone: x.phone, pts: getUserPoints(x.phone) })).sort((a, b) => b.pts - a.pts);
   let rank = all.findIndex(x => x.phone === phone) + 1;
+  const inviteLink = location.origin + location.pathname + '?ref=' + encodeURIComponent(u.refCode);
   showModal(`
     <h2 style="margin-bottom:16px">باشگاه ${esc(u.name)}</h2>
     <div class="card" style="background:linear-gradient(135deg,var(--mint),var(--mint-deep));text-align:center;padding:28px">
       <small class="muted">امتیاز فعلی شما</small>
       <h1 style="color:var(--primary);margin:8px 0;font-size:42px">${fa(pts)}</h1>
       <small>رتبه شما: ${fa(rank)} از ${fa(all.length)}</small>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin-bottom:8px">🔗 لینک دعوت اختصاصی شما</h3>
+      <p class="muted" style="font-size:13px;margin-bottom:8px">با اشتراک‌گذاری این لینک، وقتی دوستتان رزرو کند شما <b>+${fa(db.loyalty.referral || 15)}</b> امتیاز می‌گیرید.</p>
+      <div class="field"><input id="inviteLinkBox" readonly value="${esc(inviteLink)}" onclick="this.select()"></div>
+      <button class="btn soft sm" onclick="navigator.clipboard.writeText(document.getElementById('inviteLinkBox').value);toast('لینک کپی شد')">کپی لینک</button>
+      <p class="muted" style="margin-top:8px;font-size:12px">کد دعوت: <b>${esc(u.refCode)}</b></p>
     </div>
     <h3 class="section" style="margin-top:20px">تاریخچه امتیازات</h3>
     ${list.length
@@ -1920,10 +2229,152 @@ function renderLotteryHistory() {
     : '<p class="muted" style="padding:20px;text-align:center">هنوز قرعه‌کشی انجام نشده است.</p>';
 }
 
+/* ================= BANNERS ================= */
+let promoIndex = 0, promoTimer = null;
+function addBanner(e) {
+  e.preventDefault();
+  const f = bFile.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    db.banners.push({ id: Date.now(), title: bTitle.value || '', src: r.result });
+    save();
+    e.target.reset();
+    renderBannerAdmin();
+    renderPromoBanner();
+    toast('بنر اضافه شد');
+  };
+  r.readAsDataURL(f);
+}
+function delBanner(id) {
+  db.banners = db.banners.filter(b => b.id !== id);
+  save();
+  renderBannerAdmin();
+  renderPromoBanner();
+  toast('بنر حذف شد');
+}
+function renderBannerAdmin() {
+  const el = document.getElementById('bannerAdminList');
+  if (!el) return;
+  el.innerHTML = db.banners.length
+    ? db.banners.map(b => `
+      <div class="card" style="margin-bottom:10px;display:flex;gap:14px;align-items:center">
+        <img src="${b.src}" style="width:120px;height:70px;object-fit:cover;border-radius:10px;border:2px solid var(--mint-deep)">
+        <div style="flex:1"><b>${esc(b.title || 'بدون عنوان')}</b></div>
+        <button class="btn soft sm" onclick="delBanner(${b.id})">حذف</button>
+      </div>`).join('')
+    : '<p class="muted">هنوز بنری آپلود نشده است.</p>';
+}
+function renderPromoBanner() {
+  const box = document.getElementById('promoBanner');
+  const track = document.getElementById('promoTrack');
+  const dots = document.getElementById('promoDots');
+  if (!box || !track) return;
+  if (!db.banners.length) {
+    box.style.display = 'none';
+    if (promoTimer) clearInterval(promoTimer);
+    return;
+  }
+  box.style.display = 'block';
+  track.innerHTML = db.banners.map(b => `
+    <div class="promo-slide">
+      <img src="${b.src}" alt="${esc(b.title)}">
+      ${b.title ? `<div class="promo-caption">${esc(b.title)}</div>` : ''}
+    </div>`).join('');
+  dots.innerHTML = db.banners.map((_, i) => `<span class="${i === promoIndex ? 'on' : ''}" onclick="promoGo(${i})"></span>`).join('');
+  promoIndex = promoIndex % db.banners.length;
+  track.style.transform = `translateX(-${promoIndex * 100}%)`;
+  if (promoTimer) clearInterval(promoTimer);
+  if (db.banners.length > 1) {
+    promoTimer = setInterval(() => promoMove(1), 4500);
+  }
+}
+function promoMove(dir) {
+  if (!db.banners.length) return;
+  promoIndex = (promoIndex + dir + db.banners.length) % db.banners.length;
+  promoGo(promoIndex);
+}
+function promoGo(i) {
+  promoIndex = i;
+  const track = document.getElementById('promoTrack');
+  const dots = document.getElementById('promoDots');
+  if (track) track.style.transform = `translateX(-${promoIndex * 100}%)`;
+  if (dots) [...dots.children].forEach((d, idx) => d.classList.toggle('on', idx === promoIndex));
+}
+
+/* ================= PRIZES ================= */
+function addPrize(e) {
+  e.preventDefault();
+  db.prizes.push({ id: Date.now(), title: prizeTitle.value.trim(), desc: prizeDesc.value.trim() });
+  save();
+  e.target.reset();
+  renderPrizeAdmin();
+  fillLotteryPrizes();
+  renderLoyaltyPublic();
+  toast('جایزه اضافه شد');
+}
+function delPrize(id) {
+  db.prizes = db.prizes.filter(p => p.id !== id);
+  save();
+  renderPrizeAdmin();
+  fillLotteryPrizes();
+  renderLoyaltyPublic();
+  toast('جایزه حذف شد');
+}
+function renderPrizeAdmin() {
+  const el = document.getElementById('prizeAdminList');
+  if (!el) return;
+  el.innerHTML = db.prizes.length
+    ? db.prizes.map(p => `
+      <div class="card" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center">
+        <div><b>🎁 ${esc(p.title)}</b>${p.desc ? `<p class="muted" style="font-size:13px;margin-top:4px">${esc(p.desc)}</p>` : ''}</div>
+        <button class="btn soft sm" onclick="delPrize(${p.id})">حذف</button>
+      </div>`).join('')
+    : '<p class="muted">جایزه‌ای تعریف نشده است.</p>';
+}
+function fillLotteryPrizes() {
+  const sel = document.getElementById('lotPrize');
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = (db.prizes.length ? db.prizes : [{ title: 'جلسه رایگان' }])
+    .map(p => `<option ${p.title === cur ? 'selected' : ''}>${esc(p.title)}</option>`).join('');
+}
+
+/* ================= REFERRALS ADMIN ================= */
+function saveReferralSettings(e) {
+  e.preventDefault();
+  db.loyalty.referral = +refPointsInviter.value || 0;
+  db.loyalty.referralBonus = +refPointsInvitee.value || 0;
+  save();
+  toast('امتیاز دعوت ذخیره شد');
+}
+function renderReferralsAdmin() {
+  const inv = document.getElementById('refPointsInviter');
+  const bon = document.getElementById('refPointsInvitee');
+  if (inv) inv.value = db.loyalty.referral ?? 15;
+  if (bon) bon.value = db.loyalty.referralBonus ?? 5;
+  const el = document.getElementById('referralList');
+  if (!el) return;
+  el.innerHTML = db.referrals.length
+    ? table(db.referrals.map(r =>
+      `<tr>
+        <td>${esc(r.inviterName || r.inviterPhone)}</td>
+        <td>${r.inviterPhone}</td>
+        <td>${esc(r.inviteeName)}</td>
+        <td>${r.inviteePhone}</td>
+        <td>${r.date}</td>
+        <td>+${fa(r.points)}</td>
+      </tr>`),
+      ['دعوت‌کننده', 'موبایل دعوت‌کننده', 'دعوت‌شده', 'موبایل دعوت‌شده', 'تاریخ', 'امتیاز'])
+    : '<p class="muted" style="padding:16px;text-align:center">هنوز دعوتی ثبت نشده است.</p>';
+}
+
 /* ================= INIT ================= */
 renderPublic();
 render();
 renderLeaderboard();
+renderPromoBanner();
+fillLotteryPrizes();
 </script>
 </body>
 </html>
